@@ -1,0 +1,16 @@
+# Compliance Audit — one-command full-stack deploy.
+# A single service builds the React client and serves it with the FastAPI
+# back end, so `docker compose up` is the whole deployment.
+services:
+  compliance:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      # Optional overrides — copy .env.example values here or use env_file.
+      COMPLIANCE_LLM_PROVIDER: ${COMPLIANCE_LLM_PROVIDER:-openai-compatible}
+      COMPLIANCE_LLM_BASE_URL: ${COMPLIANCE_LLM_BASE_URL:-}
+      COMPLIANCE_LLM_API_KEY: ${COMPLIANCE_LLM_API_KEY:-}
+      COMPLIANCE_LLM_MODEL: ${COMPLIANCE_LLM_MODEL:-gpt-4o-mini}
+      COMPLIANCE_CORS_ORIGINS: ${COMPLIANCE_CORS_ORIGINS:-http://localhost:8000}
+    restart: unless-stopped

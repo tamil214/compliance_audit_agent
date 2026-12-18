@@ -1,0 +1,31 @@
+{
+  "cases": [
+    {
+      "id": "chat-001",
+      "prompt_id": "chat_user",
+      "prompt_version": "1.0.0",
+      "task": "chat",
+      "input": { "message": "What is the data retention policy?" },
+      "expect": { "keywords": ["retention", "policy", "data"] },
+      "mock": "The data retention policy keeps customer data for 7 years unless law requires shorter; deletion requests must be logged with evidence."
+    },
+    {
+      "id": "chat-002",
+      "prompt_id": "chat_user",
+      "prompt_version": "1.0.0",
+      "task": "chat",
+      "input": { "message": "What audit trail evidence is required?" },
+      "expect": { "keywords": ["audit", "trail", "evidence"] },
+      "mock": "Audit trail evidence must record who accessed what, when, and why; trails are immutable and retained for 7 years."
+    },
+    {
+      "id": "chat-003",
+      "prompt_id": "chat_user",
+      "prompt_version": "1.0.0",
+      "task": "chat",
+      "input": { "message": "Which access controls are required?" },
+      "expect": { "keywords": ["access", "control", "required"] },
+      "mock": "Required access controls include least privilege, multi-factor authentication for production, and quarterly role reviews."
+    }
+  ]
+}

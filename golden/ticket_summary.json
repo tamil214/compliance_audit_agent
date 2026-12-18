@@ -1,0 +1,67 @@
+{
+  "cases": [
+    {
+      "id": "ts-001",
+      "prompt_id": "ticket_summary",
+      "prompt_version": "1.0.0",
+      "task": "ticket_summary",
+      "input": {
+        "id": "AUD-101",
+        "title": "Data retention policy review",
+        "requester": "compliance@example.com",
+        "priority": "high",
+        "status": "open",
+        "description": "Customer data is retained for 7 years unless law requires shorter. Deletion requests must be logged with evidence and exceptions need compliance approval."
+      },
+      "expect": {
+        "severity": "medium",
+        "category": "policy",
+        "entities": ["retention", "policy"],
+        "summary_keywords": ["retention", "policy"]
+      },
+      "mock": "{\"severity\": \"medium\", \"category\": \"policy\", \"entities\": [\"retention\", \"policy\", \"evidence\"], \"summary\": \"The retention policy keeps customer data for 7 years and requires logged evidence for deletions.\"}"
+    },
+    {
+      "id": "ts-002",
+      "prompt_id": "ticket_summary",
+      "prompt_version": "1.0.0",
+      "task": "ticket_summary",
+      "input": {
+        "id": "AUD-102",
+        "title": "Audit trail requirements",
+        "requester": "audit@example.com",
+        "priority": "high",
+        "status": "open",
+        "description": "Audit trails must record who accessed what, when, and why. Trails are immutable and retained for 7 years; access reviews are quarterly."
+      },
+      "expect": {
+        "severity": "high",
+        "category": "evidence",
+        "entities": ["audit", "trail"],
+        "summary_keywords": ["audit", "trail"]
+      },
+      "mock": "{\"severity\": \"high\", \"category\": \"evidence\", \"entities\": [\"audit\", \"trail\", \"immutable\"], \"summary\": \"Audit trails must be immutable, record access details, and be retained for 7 years.\"}"
+    },
+    {
+      "id": "ts-003",
+      "prompt_id": "ticket_summary",
+      "prompt_version": "1.0.0",
+      "task": "ticket_summary",
+      "input": {
+        "id": "AUD-103",
+        "title": "Access control policy",
+        "requester": "security@example.com",
+        "priority": "high",
+        "status": "open",
+        "description": "Access follows least privilege. MFA is required for production systems. Role reviews occur quarterly and terminated employees lose access within 24 hours."
+      },
+      "expect": {
+        "severity": "high",
+        "category": "policy",
+        "entities": ["access", "control"],
+        "summary_keywords": ["access", "control"]
+      },
+      "mock": "{\"severity\": \"high\", \"category\": \"policy\", \"entities\": [\"access\", \"control\", \"mfa\"], \"summary\": \"The access control policy requires least privilege, MFA for production, and quarterly role reviews.\"}"
+    }
+  ]
+}
