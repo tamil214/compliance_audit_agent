@@ -1,7 +1,7 @@
 """Tests for the CB-05 compliance domain report."""
 
 from compliance_audit.domain import build_report
-from compliance_audit.models import Corpus, Document, Ticket
+from compliance_audit.models import Corpus, Document, Ticket, TicketPriority
 
 
 def test_build_report_creates_findings_report() -> None:
@@ -19,7 +19,7 @@ def test_build_report_creates_findings_report() -> None:
                 id="F1",
                 title="Missing MFA",
                 requester="auditor@x.com",
-                priority="high",
+                priority=TicketPriority.HIGH,
                 description="access control gap",
             ),
             Ticket(
