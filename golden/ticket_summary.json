@@ -6,20 +6,26 @@
       "prompt_version": "1.0.0",
       "task": "ticket_summary",
       "input": {
-        "id": "AUD-101",
-        "title": "Data retention policy review",
-        "requester": "compliance@example.com",
+        "id": "REC-001",
+        "title": "Access control policy gap",
+        "requester": "auditor@example.com",
         "priority": "high",
         "status": "open",
-        "description": "Customer data is retained for 7 years unless law requires shorter. Deletion requests must be logged with evidence and exceptions need compliance approval."
+        "description": "Production system lacks MFA; violates access control policy."
       },
       "expect": {
-        "severity": "medium",
+        "severity": "high",
         "category": "policy",
-        "entities": ["retention", "policy"],
-        "summary_keywords": ["retention", "policy"]
+        "entities": [
+          "access",
+          "mfa"
+        ],
+        "summary_keywords": [
+          "access",
+          "control"
+        ]
       },
-      "mock": "{\"severity\": \"medium\", \"category\": \"policy\", \"entities\": [\"retention\", \"policy\", \"evidence\"], \"summary\": \"The retention policy keeps customer data for 7 years and requires logged evidence for deletions.\"}"
+      "mock": "{\"severity\": \"high\", \"category\": \"policy\", \"entities\": [\"access\", \"mfa\", \"domain\"], \"summary\": \"Access control policy gap: access; control.\"}"
     },
     {
       "id": "ts-002",
@@ -27,20 +33,26 @@
       "prompt_version": "1.0.0",
       "task": "ticket_summary",
       "input": {
-        "id": "AUD-102",
-        "title": "Audit trail requirements",
+        "id": "REC-002",
+        "title": "Missing audit trail evidence",
         "requester": "audit@example.com",
         "priority": "high",
         "status": "open",
-        "description": "Audit trails must record who accessed what, when, and why. Trails are immutable and retained for 7 years; access reviews are quarterly."
+        "description": "Admin actions not logged; audit trail incomplete."
       },
       "expect": {
         "severity": "high",
         "category": "evidence",
-        "entities": ["audit", "trail"],
-        "summary_keywords": ["audit", "trail"]
+        "entities": [
+          "audit",
+          "trail"
+        ],
+        "summary_keywords": [
+          "audit",
+          "trail"
+        ]
       },
-      "mock": "{\"severity\": \"high\", \"category\": \"evidence\", \"entities\": [\"audit\", \"trail\", \"immutable\"], \"summary\": \"Audit trails must be immutable, record access details, and be retained for 7 years.\"}"
+      "mock": "{\"severity\": \"high\", \"category\": \"evidence\", \"entities\": [\"audit\", \"trail\", \"domain\"], \"summary\": \"Missing audit trail evidence: audit; trail.\"}"
     },
     {
       "id": "ts-003",
@@ -48,20 +60,215 @@
       "prompt_version": "1.0.0",
       "task": "ticket_summary",
       "input": {
-        "id": "AUD-103",
-        "title": "Access control policy",
-        "requester": "security@example.com",
+        "id": "REC-003",
+        "title": "Data retention exception",
+        "requester": "privacy@example.com",
+        "priority": "medium",
+        "status": "open",
+        "description": "Customer data retained beyond policy without approval."
+      },
+      "expect": {
+        "severity": "medium",
+        "category": "policy",
+        "entities": [
+          "retention",
+          "data"
+        ],
+        "summary_keywords": [
+          "retention",
+          "policy"
+        ]
+      },
+      "mock": "{\"severity\": \"medium\", \"category\": \"policy\", \"entities\": [\"retention\", \"data\", \"domain\"], \"summary\": \"Data retention exception: retention; policy.\"}"
+    },
+    {
+      "id": "ts-004",
+      "prompt_id": "ticket_summary",
+      "prompt_version": "1.0.0",
+      "task": "ticket_summary",
+      "input": {
+        "id": "REC-004",
+        "title": "Uncertain finding needs review",
+        "requester": "auditor@example.com",
+        "priority": "medium",
+        "status": "open",
+        "description": "Cannot confirm control effectiveness from available evidence."
+      },
+      "expect": {
+        "severity": "medium",
+        "category": "finding",
+        "entities": [
+          "uncertainty",
+          "control"
+        ],
+        "summary_keywords": [
+          "uncertainty",
+          "evidence"
+        ]
+      },
+      "mock": "{\"severity\": \"medium\", \"category\": \"finding\", \"entities\": [\"uncertainty\", \"control\", \"domain\"], \"summary\": \"Uncertain finding needs review: uncertainty; evidence.\"}"
+    },
+    {
+      "id": "ts-005",
+      "prompt_id": "ticket_summary",
+      "prompt_version": "1.0.0",
+      "task": "ticket_summary",
+      "input": {
+        "id": "REC-005",
+        "title": "Remediation overdue for finding F-12",
+        "requester": "compliance@example.com",
         "priority": "high",
         "status": "open",
-        "description": "Access follows least privilege. MFA is required for production systems. Role reviews occur quarterly and terminated employees lose access within 24 hours."
+        "description": "Finding F-12 remediation past due; escalate to audit."
       },
       "expect": {
         "severity": "high",
-        "category": "policy",
-        "entities": ["access", "control"],
-        "summary_keywords": ["access", "control"]
+        "category": "remediation",
+        "entities": [
+          "finding",
+          "remediation"
+        ],
+        "summary_keywords": [
+          "remediation",
+          "finding"
+        ]
       },
-      "mock": "{\"severity\": \"high\", \"category\": \"policy\", \"entities\": [\"access\", \"control\", \"mfa\"], \"summary\": \"The access control policy requires least privilege, MFA for production, and quarterly role reviews.\"}"
+      "mock": "{\"severity\": \"high\", \"category\": \"remediation\", \"entities\": [\"finding\", \"remediation\", \"domain\"], \"summary\": \"Remediation overdue for finding F-12: remediation; finding.\"}"
+    },
+    {
+      "id": "ts-006",
+      "prompt_id": "ticket_summary",
+      "prompt_version": "1.0.0",
+      "task": "ticket_summary",
+      "input": {
+        "id": "REC-006",
+        "title": "Risk rating for vendor access",
+        "requester": "risk@example.com",
+        "priority": "medium",
+        "status": "open",
+        "description": "Vendor has broad production access; rate risk."
+      },
+      "expect": {
+        "severity": "medium",
+        "category": "risk",
+        "entities": [
+          "vendor",
+          "access"
+        ],
+        "summary_keywords": [
+          "risk",
+          "vendor"
+        ]
+      },
+      "mock": "{\"severity\": \"medium\", \"category\": \"risk\", \"entities\": [\"vendor\", \"access\", \"domain\"], \"summary\": \"Risk rating for vendor access: risk; vendor.\"}"
+    },
+    {
+      "id": "ts-007",
+      "prompt_id": "ticket_summary",
+      "prompt_version": "1.0.0",
+      "task": "ticket_summary",
+      "input": {
+        "id": "REC-007",
+        "title": "Control test failed for logging",
+        "requester": "audit@example.com",
+        "priority": "high",
+        "status": "open",
+        "description": "Logging control test failed; logs missing for 2 days."
+      },
+      "expect": {
+        "severity": "high",
+        "category": "control",
+        "entities": [
+          "logging",
+          "control"
+        ],
+        "summary_keywords": [
+          "control",
+          "logging"
+        ]
+      },
+      "mock": "{\"severity\": \"high\", \"category\": \"control\", \"entities\": [\"logging\", \"control\", \"domain\"], \"summary\": \"Control test failed for logging: control; logging.\"}"
+    },
+    {
+      "id": "ts-008",
+      "prompt_id": "ticket_summary",
+      "prompt_version": "1.0.0",
+      "task": "ticket_summary",
+      "input": {
+        "id": "REC-008",
+        "title": "Evidence linkage for finding F-07",
+        "requester": "auditor@example.com",
+        "priority": "low",
+        "status": "open",
+        "description": "Link finding F-07 to access review evidence."
+      },
+      "expect": {
+        "severity": "low",
+        "category": "evidence",
+        "entities": [
+          "finding",
+          "evidence"
+        ],
+        "summary_keywords": [
+          "evidence",
+          "linkage"
+        ]
+      },
+      "mock": "{\"severity\": \"low\", \"category\": \"evidence\", \"entities\": [\"finding\", \"evidence\", \"domain\"], \"summary\": \"Evidence linkage for finding F-07: evidence; linkage.\"}"
+    },
+    {
+      "id": "ts-009",
+      "prompt_id": "ticket_summary",
+      "prompt_version": "1.0.0",
+      "task": "ticket_summary",
+      "input": {
+        "id": "REC-009",
+        "title": "Auditor question on retention",
+        "requester": "auditor@example.com",
+        "priority": "medium",
+        "status": "open",
+        "description": "Auditor asks why retention exception was approved."
+      },
+      "expect": {
+        "severity": "medium",
+        "category": "audit",
+        "entities": [
+          "retention",
+          "auditor"
+        ],
+        "summary_keywords": [
+          "retention",
+          "approval"
+        ]
+      },
+      "mock": "{\"severity\": \"medium\", \"category\": \"audit\", \"entities\": [\"retention\", \"auditor\", \"domain\"], \"summary\": \"Auditor question on retention: retention; approval.\"}"
+    },
+    {
+      "id": "ts-010",
+      "prompt_id": "ticket_summary",
+      "prompt_version": "1.0.0",
+      "task": "ticket_summary",
+      "input": {
+        "id": "REC-010",
+        "title": "Policy check for new SaaS tool",
+        "requester": "security@example.com",
+        "priority": "medium",
+        "status": "open",
+        "description": "New SaaS tool needs policy check before procurement."
+      },
+      "expect": {
+        "severity": "medium",
+        "category": "policy",
+        "entities": [
+          "saas",
+          "policy"
+        ],
+        "summary_keywords": [
+          "policy",
+          "check"
+        ]
+      },
+      "mock": "{\"severity\": \"medium\", \"category\": \"policy\", \"entities\": [\"saas\", \"policy\", \"domain\"], \"summary\": \"Policy check for new SaaS tool: policy; check.\"}"
     }
   ]
 }

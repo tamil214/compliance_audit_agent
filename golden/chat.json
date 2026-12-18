@@ -5,27 +5,170 @@
       "prompt_id": "chat_user",
       "prompt_version": "1.0.0",
       "task": "chat",
-      "input": { "message": "What is the data retention policy?" },
-      "expect": { "keywords": ["retention", "policy", "data"] },
-      "mock": "The data retention policy keeps customer data for 7 years unless law requires shorter; deletion requests must be logged with evidence."
+      "input": {
+        "message": "How do I check a policy?"
+      },
+      "expect": {
+        "keywords": [
+          "policy",
+          "check",
+          "compliance"
+        ]
+      },
+      "mock": "How do I check a policy? Answer: policy; check; compliance."
     },
     {
       "id": "chat-002",
       "prompt_id": "chat_user",
       "prompt_version": "1.0.0",
       "task": "chat",
-      "input": { "message": "What audit trail evidence is required?" },
-      "expect": { "keywords": ["audit", "trail", "evidence"] },
-      "mock": "Audit trail evidence must record who accessed what, when, and why; trails are immutable and retained for 7 years."
+      "input": {
+        "message": "What evidence is required?"
+      },
+      "expect": {
+        "keywords": [
+          "evidence",
+          "gathering",
+          "audit"
+        ]
+      },
+      "mock": "What evidence is required? Answer: evidence; gathering; audit."
     },
     {
       "id": "chat-003",
       "prompt_id": "chat_user",
       "prompt_version": "1.0.0",
       "task": "chat",
-      "input": { "message": "Which access controls are required?" },
-      "expect": { "keywords": ["access", "control", "required"] },
-      "mock": "Required access controls include least privilege, multi-factor authentication for production, and quarterly role reviews."
+      "input": {
+        "message": "How is the findings report structured?"
+      },
+      "expect": {
+        "keywords": [
+          "findings",
+          "report",
+          "audit"
+        ]
+      },
+      "mock": "How is the findings report structured? Answer: findings; report; audit."
+    },
+    {
+      "id": "chat-004",
+      "prompt_id": "chat_user",
+      "prompt_version": "1.0.0",
+      "task": "chat",
+      "input": {
+        "message": "When should uncertainty be flagged?"
+      },
+      "expect": {
+        "keywords": [
+          "uncertainty",
+          "flagging",
+          "compliance"
+        ]
+      },
+      "mock": "When should uncertainty be flagged? Answer: uncertainty; flagging; compliance."
+    },
+    {
+      "id": "chat-005",
+      "prompt_id": "chat_user",
+      "prompt_version": "1.0.0",
+      "task": "chat",
+      "input": {
+        "message": "What access controls apply?"
+      },
+      "expect": {
+        "keywords": [
+          "access",
+          "control",
+          "policy"
+        ]
+      },
+      "mock": "What access controls apply? Answer: access; control; policy."
+    },
+    {
+      "id": "chat-006",
+      "prompt_id": "chat_user",
+      "prompt_version": "1.0.0",
+      "task": "chat",
+      "input": {
+        "message": "What is the data retention rule?"
+      },
+      "expect": {
+        "keywords": [
+          "retention",
+          "data",
+          "policy"
+        ]
+      },
+      "mock": "What is the data retention rule? Answer: retention; data; policy."
+    },
+    {
+      "id": "chat-007",
+      "prompt_id": "chat_user",
+      "prompt_version": "1.0.0",
+      "task": "chat",
+      "input": {
+        "message": "How is the audit trail maintained?"
+      },
+      "expect": {
+        "keywords": [
+          "audit",
+          "trail",
+          "evidence"
+        ]
+      },
+      "mock": "How is the audit trail maintained? Answer: audit; trail; evidence."
+    },
+    {
+      "id": "chat-008",
+      "prompt_id": "chat_user",
+      "prompt_version": "1.0.0",
+      "task": "chat",
+      "input": {
+        "message": "How are findings remediated?"
+      },
+      "expect": {
+        "keywords": [
+          "remediation",
+          "finding",
+          "compliance"
+        ]
+      },
+      "mock": "How are findings remediated? Answer: remediation; finding; compliance."
+    },
+    {
+      "id": "chat-009",
+      "prompt_id": "chat_user",
+      "prompt_version": "1.0.0",
+      "task": "chat",
+      "input": {
+        "message": "How are risks rated?"
+      },
+      "expect": {
+        "keywords": [
+          "risk",
+          "rating",
+          "finding"
+        ]
+      },
+      "mock": "How are risks rated? Answer: risk; rating; finding."
+    },
+    {
+      "id": "chat-010",
+      "prompt_id": "chat_user",
+      "prompt_version": "1.0.0",
+      "task": "chat",
+      "input": {
+        "message": "How are controls tested?"
+      },
+      "expect": {
+        "keywords": [
+          "control",
+          "testing",
+          "audit"
+        ]
+      },
+      "mock": "How are controls tested? Answer: control; testing; audit."
     }
   ]
 }
